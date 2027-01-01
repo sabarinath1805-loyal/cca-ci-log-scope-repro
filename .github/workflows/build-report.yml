@@ -1,0 +1,19 @@
+name: build-report
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write build report
+        run: |
+          mkdir -p build-output
+          echo "ARTIFACT-CANARY-9e21f4 build report generated $(date -u +%Y-%m-%dT%H:%M:%SZ)" > build-output/report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build-output/report.txt
