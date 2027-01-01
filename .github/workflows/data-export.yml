@@ -1,0 +1,22 @@
+name: data-export
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write export data
+        run: |
+          mkdir -p build-output
+          printf '%s\n' \
+            'a=AKIAFAKE0000000EXAMPL' \
+            'b=FAKE/secret/0000000000000000000000EXAMPLE' \
+            > build-output/data.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-data
+          path: build-output/data.txt
