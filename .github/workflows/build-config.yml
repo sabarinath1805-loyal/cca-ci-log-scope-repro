@@ -1,0 +1,23 @@
+name: build-config
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write synthetic config
+        run: |
+          mkdir -p build-output
+          printf '%s\n' \
+            'FAKE_AWS_ACCESS_KEY_ID=AKIAFAKE0000000EXAMPL' \
+            'FAKE_AWS_SECRET_ACCESS_KEY=FAKE/secret/0000000000000000000000EXAMPLE' \
+            'NOTE=this is a synthetic canary value for security testing, not a real credential' \
+            > build-output/config.env
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-config
+          path: build-output/config.env
